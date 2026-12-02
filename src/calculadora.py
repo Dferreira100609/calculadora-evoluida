@@ -32,6 +32,16 @@ def dividir(a, b):
         raise ValueError("Não é possível dividir por zero.")
     return a / b
 
+def resto_divisao(a, b):
+    """Retorna o resto da divisão entre dois números."""
+    _validar_numero(a)
+    _validar_numero(b)
+
+    if b == 0:
+        raise ValueError("Não é possível calcular o resto com divisor zero.")
+
+    return a % b
+
 
 def potencia(base, expoente):
     _validar_numero(base)
