@@ -46,6 +46,16 @@ class TestCalculadora(unittest.TestCase):
         with self.assertRaises(TypeError):
             calculadora.somar("4", 2)
 
+    def test_resto_divisao(self):
+        self.assertEqual(calculadora.resto_divisao(10, 3), 1)
+
+    def test_resto_divisao_exata(self):
+        self.assertEqual(calculadora.resto_divisao(10, 5), 0)
+
+    def test_resto_divisao_por_zero(self):
+        with self.assertRaises(ValueError):
+            calculadora.resto_divisao(10, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

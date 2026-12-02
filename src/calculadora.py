@@ -1,3 +1,4 @@
+
 """Funções matemáticas da Calculadora Evoluída."""
 
 
@@ -31,6 +32,14 @@ def dividir(a, b):
     if b == 0:
         raise ValueError("Não é possível dividir por zero.")
     return a / b
+
+
+def resto_divisao(a, b):
+    _validar_numero(a)
+    _validar_numero(b)
+    if b == 0:
+        raise ValueError("Não é possível dividir por zero.")
+    return a % b
 
 
 def potencia(base, expoente):
