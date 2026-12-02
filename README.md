@@ -105,8 +105,7 @@ git push origin v1.0.0
 ## Pull Request
 
 Crie uma branch para uma melhoria, envie-a ao GitHub e abra um Pull Request para `main`.
-Peça a um colega para revisar, comentar e aprovar antes de mesclar.
-
+Peça a um colega colaborador para revisar as alterações, deixar pelo menos um comentário e aprovar o Pull Request antes de mesclar.
 ## Versão
 
 - `v1.0.0` — primeira versão com operações básicas, potência, raiz quadrada,
