@@ -1,0 +1,44 @@
+COMPARAÇÃO ENTRE AS VERSÕES v1.0.0 E v1.0.1
+Projeto: Calculadora Evoluída
+
+Esta comparação apresenta, de forma simples, o que mudou da primeira versão do projeto para a versão 1.0.1.
+
+1. Versão v1.0.0 — primeira entrega
+
+A v1.0.0 foi a versão inicial usada como base do projeto. Nela, a calculadora já contava com sua estrutura principal, testes automatizados e uma pipeline para verificar o código e preparar a entrega.
+
+Essa versão serviu como ponto de partida para validar o funcionamento do projeto e organizar o processo de integração contínua.
+
+2. Versão v1.0.1 — melhoria na configuração de produção
+
+Na v1.0.1 foi feita uma melhoria relacionada à configuração do deploy de produção. Foi adicionado o segredo TOKEN_DEPLOY nas configurações do repositório e o workflow passou a consultar esse segredo durante a etapa de produção.
+
+O processo verifica se o segredo está configurado. Se estiver ausente, a etapa apresenta erro; se estiver presente, o workflow registra que a credencial foi carregada com segurança, sem mostrar seu valor nos logs.
+
+Também foi criada e publicada a tag v1.0.1, apontando para o commit da alteração de configuração.
+
+3. O que permaneceu igual
+
+As etapas de build e testes continuam fazendo parte da pipeline. O projeto também continua gerando um pacote ZIP quando uma tag de versão é enviada.
+
+O deploy de staging continua associado aos envios feitos na branch principal. Por isso, ele aparece na execução da branch principal, mas não precisa aparecer na execução disparada por uma tag.
+
+4. Resultado observado
+
+Na execução da tag v1.0.1, foram concluídos com sucesso:
+- Build;
+- Testes e qualidade;
+- Geração do pacote;
+- Etapa de produção.
+
+Na execução feita na branch principal, o deploy de staging também foi concluído com sucesso.
+
+5. Observação importante
+
+O TOKEN_DEPLOY usado nesta atividade é um valor de demonstração. O workflow verifica sua existência, mas o projeto ainda não está conectado a um servidor externo. Portanto, a etapa de produção registra uma simulação de entrega; ela não publica a aplicação em um servidor real.
+
+Além disso, embora o nome da etapa mencione aprovação manual, a execução observada da v1.0.1 foi concluída sem uma aprovação manual visível. Para cumprir esse requisito, a proteção do ambiente production ainda precisa exigir um aprovador antes da execução.
+
+Conclusão
+
+A v1.0.1 representa uma evolução da v1.0.0 porque acrescenta a verificação de uma credencial de deploy armazenada como segredo no GitHub. A pipeline foi executada com sucesso nas etapas verificadas, e o projeto ficou mais preparado para uma futura integração com um ambiente de produção real. Ainda assim, a publicação em servidor externo e a aprovação manual obrigatória são pontos que precisam ser configurados para que o processo represente um deploy real e protegido.
