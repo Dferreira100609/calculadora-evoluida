@@ -108,6 +108,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Registrar entrega de produção
+        env:
+          TOKEN_DEPLOY: ${{ secrets.TOKEN_DEPLOY }}
         run: |
+          if [ -z "$TOKEN_DEPLOY" ]; then
+            echo "::error::TOKEN_DEPLOY não configurado."
+            exit 1
+          fi
+          echo "TOKEN_DEPLOY carregado com segurança."
           echo "Produção aprovada para a versão ${GITHUB_REF_NAME}."
           echo "Este projeto acadêmico não possui servidor externo configurado."
